@@ -1,0 +1,5 @@
+cd ~
+$ORACLE_HOME/jdk/jre/bin/java -version
+tar -czf /u01/OPatch_BKP_20261126.tgz -C $ORACLE_HOME OPatch_BKP_20261126 && rm -rf $ORACLE_HOME/OPatch_BKP_20261126
+rm -rf /u01/patches/40245318
+find / -type f -path "*/bin/java" 2>/dev/null
