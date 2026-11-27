@@ -8,3 +8,19 @@ find / -type f -path "*/bin/java" 2>/dev/null
 rpm -qf /usr/lib/jvm/jre-1.8.0_491-oracle-x64/bin/java
 alternatives --display java
 ps -ef | grep -i java | grep -v grep
+
+
+rpm -q --whatrequires jre-1.8
+rpm -qi jre-1.8 | grep -i "install date"
+grep -rl java /etc/cron* /var/spool/cron 2>/dev/null
+
+
+
+rpm -Uvh jre-8uXXX-linux-x64.rpm
+java -version
+alternatives --display java
+find / -type f -path "*/bin/java" 2>/dev/null
+
+
+
+
