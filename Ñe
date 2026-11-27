@@ -4,6 +4,9 @@ tar -czf /u01/OPatch_BKP_20261126.tgz -C $ORACLE_HOME OPatch_BKP_20261126 && rm 
 rm -rf /u01/patches/40245318
 find / -type f -path "*/bin/java" 2>/dev/null
 
+ps -ef | grep -E "pmon|tnslsnr|sqlplus|rman|emagent|java" | grep -v grep
+lsof $ORACLE_HOME/lib/libclntsh.so.21.1 $ORACLE_HOME/lib/libsqlplus.so
+
 
 rpm -qf /usr/lib/jvm/jre-1.8.0_491-oracle-x64/bin/java
 alternatives --display java
