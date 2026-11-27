@@ -3,3 +3,8 @@ $ORACLE_HOME/jdk/jre/bin/java -version
 tar -czf /u01/OPatch_BKP_20261126.tgz -C $ORACLE_HOME OPatch_BKP_20261126 && rm -rf $ORACLE_HOME/OPatch_BKP_20261126
 rm -rf /u01/patches/40245318
 find / -type f -path "*/bin/java" 2>/dev/null
+
+
+rpm -qf /usr/lib/jvm/jre-1.8.0_491-oracle-x64/bin/java
+alternatives --display java
+ps -ef | grep -i java | grep -v grep
