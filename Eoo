@@ -21,3 +21,19 @@ GRANT EXECUTE ON ALL PROCEDURES IN SCHEMA public TO nombre_usuario;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON TABLES TO nombre_usuario;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO nombre_usuario;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO nombre_usuario;
+
+
+USE OriginacionPROD;
+SELECT name, type_desc, physical_name,
+       size/128 AS MB_total,
+       FILEPROPERTY(name,'SpaceUsed')/128 AS MB_usados,
+       growth, max_size
+FROM sys.database_files;
+
+SELECT name, recovery_model_desc, log_reuse_wait_desc
+FROM sys.databases WHERE name = 'OriginacionPROD';
+
+SELECT DISTINCT vs.volume_mount_point,
+       vs.available_bytes/1048576 AS MB_libres
+FROM sys.master_files mf
+CROSS APPLY sys.dm_os_volume_stats(mf.database_id, mf.file_id) vs;
